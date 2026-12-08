@@ -7,3 +7,11 @@ BEGIN
         LIMIT 1 OFFSET N-1
     );
 END
+
+4. Why OFFSET N-1?
+Remember, OFFSET starts counting from zero.
+N	OFFSET N-1	Result
+1	0	300
+2	1	200
+3	2	100
+4	3	NULL
