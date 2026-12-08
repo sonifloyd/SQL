@@ -1,0 +1,31 @@
+SELECT MAX(salary) AS SecondHighestSalary
+FROM Employee
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employee
+);
+
+
+SELECT (
+    SELECT DISTINCT salary
+    FROM Employee
+    ORDER BY salary DESC
+    LIMIT 1 OFFSET 1
+) AS SecondHighestSalary;
+
+DISTINCT salary – Removes duplicate salaries.
+
+ORDER BY salary DESC – Sorts salaries from highest to lowest.
+
+LIMIT 1 – Returns only one row.
+
+OFFSET 1 – Skips the highest salary and returns the second highest.
+If there is no second distinct salary, the subquery returns NULL.
+
+1. What is OFFSET?
+OFFSET tells SQL how many rows to skip before returning results.
+- OFFSET 0 → 1st highest
+- OFFSET 1 → 2nd highest
+- OFFSET 2 → 3rd highest
+- OFFSET 3 → 4th highest
+The important thing: OFFSET starts counting from 0, not 1.
