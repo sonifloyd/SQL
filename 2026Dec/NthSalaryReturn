@@ -1,12 +1,22 @@
 CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
 BEGIN
+    SET N = N - 1;
+
     RETURN (
         SELECT DISTINCT salary
         FROM Employee
         ORDER BY salary DESC
-        LIMIT 1 OFFSET N-1
+        LIMIT N, 1
     );
 END
+
+
+LIMIT offset, count;
+LIMIT 1, 1;
+Means:
+- Skip 1 row.
+- Return 1 row.
+
 
 4. Why OFFSET N-1?
 Remember, OFFSET starts counting from zero.
